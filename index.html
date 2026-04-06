@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر الملابس</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100"><!-- Navbar --><header class="bg-black text-white p-4 flex justify-between">
+<h1 class="text-xl font-bold">Fashion Store</h1>
+<button onclick="toggleCart()">🛒 السلة (<span id="cart-count">0</span>)</button>
+</header><!-- Hero --><section class="text-center p-10 bg-gray-200">
+<h2 class="text-3xl font-bold mb-4">أحدث صيحات الموضة</h2>
+<p>تسوق الآن أفضل الملابس بأفضل الأسعار</p>
+</section><!-- Products --><section class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6" id="products"></section><!-- Cart --><div id="cart" class="fixed top-0 right-0 w-80 h-full bg-white shadow-lg p-4 hidden overflow-y-auto">
+<h2 class="text-xl font-bold mb-4">السلة</h2>
+<div id="cart-items"></div>
+<p class="mt-4 font-bold">الإجمالي: <span id="total">0</span> $</p>
+<button class="bg-black text-white w-full mt-4 p-2" onclick="checkout()">إتمام الشراء</button>
+</div><script>
+const products = [
+{ id:1, name:"تيشيرت رياضي", price:20, img:"https://source.unsplash.com/400x400/?tshirt" },
+{ id:2, name:"هودي عصري", price:35, img:"https://source.unsplash.com/400x400/?hoodie" },
+{ id:3, name:"بنطلون جينز", price:40, img:"https://source.unsplash.com/400x400/?jeans" }
+];
+
+let cart = [];
+
+function renderProducts(){
+const container = document.getElementById('products');
+container.innerHTML = '';
+products.forEach(p=>{
+container.innerHTML += `
+<div class="bg-white p-4 rounded shadow">
+<img src="${p.img}" class="w-full h-60 object-cover mb-2">
+<h3 class="font-bold">${p.name}</h3>
+<p>${p.price} $</p>
+<button onclick="addToCart(${p.id})" class="bg-black text-white p-2 w-full mt-2">أضف للسلة</button>
+</div>`;
+});
+}
+
+function addToCart(id){
+const product = products.find(p=>p.id===id);
+cart.push(product);
+document.getElementById('cart-count').innerText = cart.length;
+renderCart();
+}
+
+function renderCart(){
+const container = document.getElementById('cart-items');
+container.innerHTML = '';
+let total = 0;
+cart.forEach((item,index)=>{
+total += item.price;
+container.innerHTML += `
+<div class="flex justify-between mb-2">
+<span>${item.name}</span>
+<button onclick="removeItem(${index})">❌</button>
+</div>`;
+});
+document.getElementById('total').innerText = total;
+}
+
+function removeItem(index){
+cart.splice(index,1);
+document.getElementById('cart-count').innerText = cart.length;
+renderCart();
+}
+
+function toggleCart(){
+document.getElementById('cart').classList.toggle('hidden');
+}
+
+function checkout(){
+alert("تم إرسال طلبك بنجاح!");
+cart = [];
+renderCart();
+document.getElementById('cart-count').innerText = 0;
+}
+
+renderProducts();
+</script></body>
+</html>
